@@ -1,8 +1,16 @@
 using Microsoft.Web.WebView2.Core;
 using Microsoft.Web.WebView2.WinForms;
 
-ApplicationConfiguration.Initialize();
-Application.Run(new Browser());
+static class Program
+{
+    // Windows Forms and WebView2 need a single-threaded (STA) UI thread.
+    [STAThread]
+    static void Main()
+    {
+        ApplicationConfiguration.Initialize();
+        Application.Run(new Browser());
+    }
+}
 
 class Tab { public string Url = Browser.Start; public string Title = "Start"; public WebView2 View; public Task Ready; public Button Head; public long Used; public Tab Opener; }
 
